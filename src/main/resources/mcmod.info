@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Adds the ME Transfer Terminal to Applied Energistics 2: drop a stack in it and it lists every component on the network that could move that stack.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Divran"],
+    "credits": "Built on Applied Energistics 2 Unofficial by GT New Horizons.",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": ["appliedenergistics2"]
+  }
+]

@@ -1,0 +1,6 @@
+// Add any additional repositories for your dependencies here.
+// The GTNH maven and other well-known 1.7.10 repositories are added by includeWellKnownRepositories.
+
+repositories {
+    mavenLocal()
+}
