@@ -7,6 +7,7 @@ import net.minecraft.item.ItemStack;
 
 import appeng.api.AEApi;
 import appeng.api.definitions.IDefinitions;
+import appeng.util.Platform;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -15,6 +16,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import transferterminal.api.ITransferTerminal;
 import transferterminal.api.TransferComponentInfo;
 import transferterminal.api.TransferTerminalApi;
+import transferterminal.integration.AE2FCTransferInspectors;
+import transferterminal.integration.GTTransferInspectors;
 import transferterminal.item.ItemTransferTerminal;
 import transferterminal.network.TransferGuiHandler;
 import transferterminal.network.TransferNetwork;
@@ -45,7 +48,19 @@ public class CommonProxy {
         this.addRecipe();
     }
 
-    public void postInit(FMLPostInitializationEvent event) {}
+    public void postInit(FMLPostInitializationEvent event) {
+        // A version of the other mod without one of the classes these name only loses its Transfer Terminal rows.
+        if (Platform.isAE2FCLoaded) {
+            try {
+                AE2FCTransferInspectors.register();
+            } catch (final LinkageError ignored) {}
+        }
+        if (Platform.isGTLoaded) {
+            try {
+                GTTransferInspectors.register();
+            } catch (final LinkageError ignored) {}
+        }
+    }
 
     /** An Interface Terminal, a Storage Bus and a Logic Processor make a Transfer Terminal. */
     private void addRecipe() {
