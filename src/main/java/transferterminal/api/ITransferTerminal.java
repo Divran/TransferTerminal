@@ -2,20 +2,31 @@ package transferterminal.api;
 
 import java.util.Map;
 
+import net.minecraft.item.ItemStack;
+
 import appeng.api.networking.security.IActionHost;
-import appeng.api.util.IConfigurableObject;
 import appeng.tile.inventory.IAEStackInventory;
 
 /**
  * Host of the Transfer Terminal's screen. It keeps the screen's filters, so they survive closing it.
  */
-public interface ITransferTerminal extends IActionHost, IConfigurableObject {
+public interface ITransferTerminal extends IActionHost {
+
+    /**
+     * @return the filters set on the terminal
+     */
+    TransferSettings getSettings();
 
     /**
      * @return a number that grows each time the network changes in a way that calls for a rescan, so each open screen
      *         can tell for itself whether it has seen the change
      */
     long getChangeCount();
+
+    /**
+     * @return the terminal as an item, shown on the button that leads back to its screen
+     */
+    ItemStack getPrimaryGuiIcon();
 
     /**
      * @return the one slot holding the stack being searched for
