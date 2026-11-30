@@ -10,9 +10,12 @@ import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridHost;
 import appeng.core.AEConfig;
 import appeng.core.CommonHelper;
+import appeng.me.cache.CraftingGridCache;
 import appeng.me.storage.NetworkInventoryHandler;
 import transferterminal.TransferTerminalMod;
 import transferterminal.inspect.TransferGridLinks;
+import transferterminal.mixinplugin.TraceHooks;
+import transferterminal.trace.TraceSelfTest;
 
 /**
  * The Transfer Terminal needs a few functions that Applied Energistics 2 only has once the terminal's changes are
@@ -31,13 +34,6 @@ public final class AE2Compat {
     /** Only used when {@link #NATIVE_GUARD} is missing. */
     private static final Field DEPTH_SIM = NATIVE_GUARD != null ? null
         : SignatureCheck.anyField(NetworkInventoryHandler.class, "DEPTH_SIM");
-
-    /**
-     * Set by the mixins the first time AE2's storage routing runs through them. Until both are set nothing proves that
-     * a simulated insert reports where the stack went.
-     */
-    private static volatile boolean storageTraced;
-    private static volatile boolean craftingTraced;
 
     private AE2Compat() {}
 
@@ -110,18 +106,22 @@ public final class AE2Compat {
         return TransferTerminalMod.proxy.getServerLanguage();
     }
 
-    public static void markStorageTraced() {
-        storageTraced = true;
-    }
-
-    public static void markCraftingTraced() {
-        craftingTraced = true;
-    }
-
     /**
+     * Recording a simulated insert needs hooks inside AE2's storage routing. They are left out rather than crashing
+     * the game if the installed AE2 routes differently from the one this mod was written for.
+     *
      * @return whether a simulated insert reports where the stack went, which Simulate Insertion depends on
      */
     public static boolean isTracingAvailable() {
-        return storageTraced && craftingTraced;
+        // The crafting hook is placed while its class loads, so that has to be loaded before asking.
+        return TraceSelfTest.passes() && CraftingGridCache.class != null && TraceHooks.isCraftingTraced();
+    }
+
+    /**
+     * @return which of the two parts {@link #isTracingAvailable} depends on work, for the debug log
+     */
+    public static String describeTracing() {
+        final boolean available = isTracingAvailable();
+        return available + " (storage " + TraceSelfTest.passes() + ", crafting " + TraceHooks.isCraftingTraced() + ")";
     }
 }
