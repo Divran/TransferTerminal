@@ -24,6 +24,17 @@ dependencies {
 
     testImplementation("junit:junit:4.12")
 
+    // The test mod in src/functionalTest: JUnit 5 tests and Horizon-QA game tests that need a running server.
+    functionalTestImplementation(platform("org.junit:junit-bom:5.9.2"))
+    functionalTestImplementation("org.junit.jupiter:junit-jupiter")
+    functionalTestImplementation("org.junit.platform:junit-platform-engine")
+    functionalTestImplementation("org.junit.platform:junit-platform-launcher")
+    functionalTestImplementation("org.junit.platform:junit-platform-reporting")
+    devOnlyNonPublishable("com.github.GTNewHorizons:Horizon-QA:0.15.0:dev")
+
+    // In the dev environment AE2FluidCraft is installed, so its rows in the terminal are tested too.
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:AE2FluidCraft-Rework:1.5.111-gtnh:dev") { transitive = false }
+
     // Faster loading in the dev environment.
     runtimeOnlyNonPublishable(rfg.deobf("com.github.GTNewHorizons:CoreTweaks:0.3.4.7-GTNH"))
 }

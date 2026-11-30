@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "transferterminal-tests",
+    "name": "ME Transfer Terminal Dev Tests",
+    "description": "Tests of the ME Transfer Terminal that run in the development environment",
+    "version": "1.0",
+    "mcversion": "1.7.10",
+    "url": "",
+    "updateUrl": "",
+    "authorList": [],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": []
+  }
+]
